@@ -93,7 +93,8 @@
             {% for tab in tabs %}
                 {% set tabElements = (tab.elements ?? (tab.getElements() ?? [])) %}
                 {% for layoutElement in tabElements %}
-                    {% if layoutElement is not null and layoutElement is callable('formHtml') %}
+                    {# Craft's `callable` test ignores arguments and runs is_callable($obj), which is false for layout elements #}
+                    {% if layoutElement is instance of('craft\\base\\FieldLayoutElement') %}
                         {% set elementHtml = layoutElement.formHtml(characteristic) %}
                     {% else %}
                         {% set elementHtml = null %}
