@@ -219,9 +219,7 @@ class CharacteristicValuesController extends Controller
         return $this->asModelSuccess(
             $characteristicValue,
             Craft::t('characteristic', 'Characteristic value saved.'),
-            routeParams: [
-                'value' => $characteristicValue,
-            ],
+            modelName: 'value',
             data: $data
         );
     }

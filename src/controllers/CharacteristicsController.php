@@ -222,9 +222,7 @@ class CharacteristicsController extends Controller
         return $this->asModelSuccess(
             $characteristic,
             Craft::t('characteristic', 'Characteristic saved.'),
-            routeParams: [
-                'characteristic' => $characteristic,
-            ],
+            modelName: 'characteristic',
             data: $data
         );
     }

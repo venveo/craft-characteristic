@@ -163,9 +163,7 @@ class SettingsController extends Controller
         return $this->asModelSuccess(
             $group,
             Craft::t('characteristic', 'Characteristic group saved.'),
-            routeParams: [
-                'group' => $group,
-            ],
+            modelName: 'group',
             data: [
                 'id' => $group->id,
                 'name' => $group->name,
